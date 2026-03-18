@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -45 10 50">
+    <!-- Needle - pivot at origin (0,0), points upward -->
+    <path d="M 0,0 L -2,-35 L 0,-42 L 2,-35 Z"
+          fill="#e8e8e8" stroke="#aaaaaa" stroke-width="0.5"/>
+    <!-- Needle base cap -->
+    <path d="M 0,0 m -3,0 a 3,3 0 1,1 6,0 a 3,3 0 1,1 -6,0"
+          fill="#333333" stroke="#555555" stroke-width="0.5"/>
+</svg>
