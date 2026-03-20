@@ -1,8 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -45 10 50">
-    <!-- Needle - pivot at origin (0,0), points upward -->
-    <path d="M 0,0 L -2,-35 L 0,-42 L 2,-35 Z"
-          fill="#e8e8e8" stroke="#aaaaaa" stroke-width="0.5"/>
-    <!-- Needle base cap -->
-    <path d="M 0,0 m -3,0 a 3,3 0 1,1 6,0 a 3,3 0 1,1 -6,0"
-          fill="#333333" stroke="#555555" stroke-width="0.5"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+
+    <!-- Needle points straight UP by default (12 o'clock) -->
+    <!-- Pivot point is (100, 100) — the center of the canvas -->
+
+    <!-- Glow halo (wide, low-opacity shape behind needle) -->
+    <polygon points="100,22 97.5,100 100,108 102.5,100"
+             fill="#00ff88" opacity="0.12"/>
+
+    <!-- Needle body -->
+    <polygon points="100,24 98.5,100 100,107 101.5,100"
+             fill="#00cc66"/>
+
+    <!-- Needle tip highlight -->
+    <polygon points="100,24 99.2,60 100.8,60"
+             fill="#00ff88" opacity="0.85"/>
+
+    <!-- Counterweight tail -->
+    <polygon points="98.5,100 100,116 101.5,100"
+             fill="#004422"/>
+
+    <!-- Center cap -->
+    <circle cx="100" cy="100" r="7"   fill="#050d08" stroke="#00cc66" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="2.5" fill="#00ff88"/>
+
 </svg>

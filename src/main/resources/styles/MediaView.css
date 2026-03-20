@@ -1,0 +1,165 @@
+/* ── Palette ───────────────────────────────────────────────────────────────
+   GREEN  = #00ff88   bright accent / active
+   GREEN2 = #00cc66   borders, secondary accent
+   GREEN3 = #009944   dim text, inactive
+   GREEN4 = #004422   subtle tinted backgrounds
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* Root ------------------------------------------------------------------ */
+.media-root {
+    -fx-background-color: black;
+    -fx-font-family: "Courier New";
+}
+
+/* ── Background layers ─────────────────────────────────────────────────── */
+
+.bg-rect {
+    -fx-background-color: #0a0f0b;
+}
+
+.bg-overlay {
+    -fx-background-color: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.45),
+        rgba(0, 0, 0, 0.72)
+    );
+}
+
+/* ── Content panel ─────────────────────────────────────────────────────── */
+
+.content-panel {
+    -fx-background-color: transparent;
+    -fx-spacing: 0;
+}
+
+/* ── Track metadata ────────────────────────────────────────────────────── */
+
+.track-title {
+    -fx-text-fill: #00ff88;
+    -fx-font-family: "Courier New";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.9), 8, 0.8, 0, 1);
+}
+
+.track-artist {
+    -fx-text-fill: #00cc66;
+    -fx-font-family: "Courier New";
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.9), 6, 0.8, 0, 1);
+}
+
+.track-album {
+    -fx-text-fill: #009944;
+    -fx-font-family: "Courier New";
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.9), 4, 0.8, 0, 1);
+}
+
+/* ── Transport controls ────────────────────────────────────────────────── */
+
+.controls-bar {
+    -fx-spacing: 0;
+    -fx-alignment: CENTER;
+}
+
+.media-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+    -fx-background-radius: 6;
+}
+
+.media-btn:hover {
+    -fx-background-color: rgba(0, 255, 136, 0.08);
+}
+
+.media-btn:pressed {
+    -fx-background-color: rgba(0, 255, 136, 0.18);
+}
+
+.media-icon {
+    -fx-icon-color: #00cc66;
+}
+
+.secondary-btn {
+    -fx-opacity: 0.55;
+    -fx-padding: 14 10 14 10;
+}
+
+.secondary-btn:hover {
+    -fx-opacity: 1.0;
+}
+
+.secondary-icon {
+    -fx-icon-color: #009944;
+}
+
+/* Play button — large outlined circle */
+.play-btn {
+    -fx-background-color: rgba(0, 68, 34, 0.45);
+    -fx-border-color: #00cc66;
+    -fx-border-width: 2;
+    -fx-border-radius: 48;
+    -fx-background-radius: 48;
+    -fx-padding: 12 14 12 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 204, 102, 0.4), 16, 0.4, 0, 0);
+}
+
+.play-btn:hover {
+    -fx-background-color: rgba(0, 68, 34, 0.7);
+    -fx-border-color: #00ff88;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 136, 0.6), 22, 0.5, 0, 0);
+}
+
+.play-btn:pressed {
+    -fx-background-color: rgba(0, 100, 50, 0.8);
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 136, 0.8), 10, 0.6, 0, 0);
+}
+
+.play-icon {
+    -fx-icon-color: #00ff88;
+}
+
+/* ── Seek row ───────────────────────────────────────────────────────────── */
+
+.seek-row {
+    -fx-spacing: 0;
+}
+
+.time-label {
+    -fx-text-fill: #009944;
+    -fx-font-family: "Courier New";
+    -fx-font-size: 11px;
+    -fx-min-width: 38;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.9), 4, 0.8, 0, 1);
+}
+
+.media-slider {
+    -fx-pref-height: 20;
+    -fx-show-tick-labels: false;
+    -fx-show-tick-marks: false;
+}
+
+.media-slider > .track {
+    -fx-background-color: rgba(0, 68, 34, 0.8);
+    -fx-pref-height: 4px;
+}
+
+.media-slider > .thumb {
+    -fx-background-color: #00cc66;
+    -fx-background-radius: 8px;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-effect: dropshadow(gaussian, #00cc66, 8, 0.5, 0, 0);
+}
+
+.media-slider > .thumb:hover,
+.media-slider > .thumb:pressed {
+    -fx-background-color: #00ff88;
+    -fx-effect: dropshadow(gaussian, #00ff88, 12, 0.7, 0, 0);
+}

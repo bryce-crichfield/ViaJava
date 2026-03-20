@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.entropicaudio.controllers.MediaController"
+           styleClass="media-root"
+           stylesheets="@../styles/MediaView.css">
+
+    <!-- ── Background: blurred album art + dark gradient overlay ─────────── -->
+    <Pane styleClass="bg-rect" maxWidth="Infinity" maxHeight="Infinity"/>
+
+    <ImageView fx:id="albumArtBg" fitWidth="800" fitHeight="480"
+               preserveRatio="false" visible="false">
+        <effect><GaussianBlur radius="24"/></effect>
+    </ImageView>
+
+    <Pane styleClass="bg-overlay" maxWidth="Infinity" maxHeight="Infinity"/>
+
+    <!-- ── Foreground: track info + transport ────────────────────────────── -->
+    <VBox styleClass="content-panel" alignment="CENTER"
+          maxWidth="Infinity" maxHeight="Infinity">
+        <padding><Insets top="20" right="48" bottom="16" left="48"/></padding>
+
+        <!-- Track metadata -->
+        <Label fx:id="trackTitleLabel" text="UNKNOWN TRACK"
+               styleClass="track-title" maxWidth="Infinity"/>
+        <Label fx:id="artistLabel" text="UNKNOWN ARTIST"
+               styleClass="track-artist" maxWidth="Infinity">
+            <VBox.margin><Insets top="4"/></VBox.margin>
+        </Label>
+        <Label fx:id="albumLabel" text="UNKNOWN ALBUM"
+               styleClass="track-album" maxWidth="Infinity">
+            <VBox.margin><Insets top="2"/></VBox.margin>
+        </Label>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Transport controls -->
+        <HBox fx:id="controlsBar" styleClass="controls-bar" alignment="CENTER">
+
+            <Button fx:id="shuffleBtn" styleClass="media-btn,secondary-btn">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2s-shuffle"
+                              iconSize="26" styleClass="secondary-icon"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="prevBtn" styleClass="media-btn"
+                    onAction="#onPreviousClicked">
+                <HBox.margin><Insets left="20" right="8"/></HBox.margin>
+                <graphic>
+                    <FontIcon iconLiteral="mdi2s-skip-previous"
+                              iconSize="52" styleClass="media-icon"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="playBtn" styleClass="media-btn,play-btn"
+                    onAction="#onPlayPauseClicked">
+                <graphic>
+                    <FontIcon fx:id="playIcon" iconLiteral="mdi2p-play"
+                              iconSize="64" styleClass="play-icon"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="nextBtn" styleClass="media-btn"
+                    onAction="#onNextClicked">
+                <HBox.margin><Insets left="8" right="20"/></HBox.margin>
+                <graphic>
+                    <FontIcon iconLiteral="mdi2s-skip-next"
+                              iconSize="52" styleClass="media-icon"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="repeatBtn" styleClass="media-btn,secondary-btn">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2r-repeat"
+                              iconSize="26" styleClass="secondary-icon"/>
+                </graphic>
+            </Button>
+
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Seek row -->
+        <HBox styleClass="seek-row" alignment="CENTER_LEFT">
+            <Label fx:id="currentTimeLabel" text="0:00" styleClass="time-label"/>
+            <Slider fx:id="seekBar" HBox.hgrow="ALWAYS" styleClass="media-slider"
+                    min="0" max="100" value="0"
+                    onMouseClicked="#onProgressClicked">
+                <HBox.margin><Insets left="10" right="10"/></HBox.margin>
+            </Slider>
+            <Label fx:id="totalTimeLabel" text="0:00" styleClass="time-label"/>
+        </HBox>
+
+    </VBox>
+
+</StackPane>

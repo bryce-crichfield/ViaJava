@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 200 20" width="200" height="20" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="housing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#020a05"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer housing -->
+  <rect x="0.5" y="0.5" width="199" height="19" rx="3" ry="3"
+        fill="url(#housing)" stroke="#004422" stroke-width="1"/>
+
+  <!-- Inner track (recessed pip bed) -->
+  <rect x="4" y="4" width="192" height="12" rx="1.5" ry="1.5"
+        fill="#000000" stroke="#003318" stroke-width="0.5"/>
+</svg>

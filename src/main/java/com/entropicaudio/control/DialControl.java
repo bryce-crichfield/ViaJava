@@ -8,12 +8,12 @@ import javafx.beans.property.StringProperty;
 import javafx.scene.control.Control;
 import javafx.scene.control.Skin;
 
-public class Dial extends Control {
+public class DialControl extends Control {
     private final FloatProperty dialValue;
     private final FloatProperty dialMax;
     private final StringProperty dialLabel;
 
-    public Dial() {
+    public DialControl() {
         this.dialValue = new SimpleFloatProperty(0f);
         this.dialMax = new SimpleFloatProperty(100f);
         this.dialLabel = new SimpleStringProperty("");

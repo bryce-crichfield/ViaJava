@@ -1,17 +1,35 @@
 package com.entropicaudio;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import atlantafx.base.theme.PrimerDark;
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+import java.io.IOException;
+
+public class App extends Application {
+    @Override
+    public void start(Stage primaryStage) throws IOException {
+        Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
+
+        // Pre-load the main scene so it's ready the moment boot finishes.
+        var loader = new FXMLLoader(getClass().getResource("/views/MainView.fxml"));
+        Parent mainRoot = loader.load();
+        Scene mainScene = new Scene(mainRoot, 800, 480);
+
+        // Boot scene calls onComplete when its fade-to-black finishes.
+        BootScene boot = new BootScene(800, 480,
+                () -> Platform.runLater(() -> primaryStage.setScene(mainScene)));
+
+        primaryStage.setTitle("Via");
+        primaryStage.setScene(boot.getScene());
+        primaryStage.show();
+    }
+
+    static void main(String[] args) {
+        launch(args);
     }
 }

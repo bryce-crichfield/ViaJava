@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import com.entropicaudio.control.TabButton?>
+<?import com.entropicaudio.control.PhosphorOverlay?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.entropicaudio.controllers.MainController"
+           prefWidth="800" prefHeight="480"
+           stylesheets="@../styles/MainView.css">
+    <BorderPane>
+        <top>
+            <BorderPane fx:id="topBar"
+                        prefHeight="50" minHeight="0"
+                        >
+                <center>
+                    <Label fx:id="tabTitleLabel"
+                           text="ENGINE"
+                           BorderPane.alignment="CENTER"/>
+                </center>
+
+                <right>
+                    <Label fx:id="clockLabel"
+                           text="00:00:00"
+                           BorderPane.alignment="CENTER_RIGHT"/>
+                </right>
+
+            </BorderPane>
+        </top>
+
+        <center>
+            <StackPane fx:id="contentArea">
+                <fx:include fx:id="engineView"
+                            source="EngineView.fxml"
+                            visible="true"/>
+
+                <fx:include fx:id="mediaView"
+                            source="MediaView.fxml"
+                            visible="false"/>
+            </StackPane>
+        </center>
+
+        <bottom>
+            <HBox fx:id="tabBar"
+                  prefHeight="70" minHeight="0"
+                  >
+
+                <TabButton fx:id="engineTab" HBox.hgrow="ALWAYS"
+                           iconLiteral="mdi2e-engine" text="ENGINE"
+                           onMouseClicked="#onEngineTabClicked"/>
+
+                <TabButton fx:id="mediaTab" HBox.hgrow="ALWAYS"
+                           iconLiteral="mdi2m-music" text="MEDIA"
+                           onMouseClicked="#onMediaTabClicked"/>
+
+                <TabButton fx:id="deviceTab" HBox.hgrow="ALWAYS"
+                           iconLiteral="mdi2b-bluetooth" text="DEVICE"
+                           onMouseClicked="#onDeviceTabClicked"/>
+
+                <TabButton fx:id="cameraTab" HBox.hgrow="ALWAYS"
+                           iconLiteral="mdi2c-camera" text="CAMERA"
+                           onMouseClicked="#onCameraTabClicked"/>
+
+            </HBox>
+        </bottom>
+    </BorderPane>
+
+    <!-- CRT post-processing: scanlines + vignette + flicker -->
+    <PhosphorOverlay />
+
+</StackPane>

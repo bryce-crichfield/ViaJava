@@ -1,0 +1,46 @@
+/* ── Palette (mirrors BootScene) ──────────────────────────────────────────
+   GREEN  = #00ff88   bright accent / active
+   GREEN2 = #00cc66   borders, corner marks
+   GREEN3 = #009944   secondary / dim text
+   GREEN4 = #004422   subtle tinted backgrounds
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* Root ------------------------------------------------------------------ */
+.root {
+    -fx-background-color: black;
+    -fx-font-family: "Courier New";
+}
+
+/* Top bar --------------------------------------------------------------- */
+#topBar {
+    -fx-background-color: #050d08;
+    -fx-border-color: transparent transparent #00cc66 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 16 0 16;
+}
+
+#tabTitleLabel {
+    -fx-text-fill: #00ff88;
+    -fx-font-family: "Courier New";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+#clockLabel {
+    -fx-text-fill: #009944;
+    -fx-font-family: "Courier New";
+    -fx-font-size: 12px;
+}
+
+/* Content area ---------------------------------------------------------- */
+#contentArea {
+    -fx-background-color: black;
+}
+
+/* Tab bar --------------------------------------------------------------- */
+#tabBar {
+    -fx-background-color: #050d08;
+    -fx-border-color: #00cc66 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-alignment: CENTER;
+}

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.transform.Scale?>
+<?import com.entropicaudio.control.DialControl?>
+<?import com.entropicaudio.control.MeterControl?>
+
+<!--
+    Single GridPane: 3 equal columns, 4 rows.
+      Row 0 — dials
+      Row 1 — section divider label
+      Row 2 — meters (top)
+      Row 3 — meters (bottom)
+-->
+<GridPane xmlns:fx="http://javafx.com/fxml"
+          fx:controller="com.entropicaudio.controllers.EngineController"
+          style="-fx-background-color: black;"
+          hgap="16" vgap="12"
+          alignment="CENTER"
+          minWidth="0" prefWidth="800">
+
+    <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+
+    <columnConstraints>
+        <ColumnConstraints hgrow="ALWAYS" halignment="CENTER" percentWidth="33.33"/>
+        <ColumnConstraints hgrow="ALWAYS" halignment="CENTER" percentWidth="33.33"/>
+        <ColumnConstraints hgrow="ALWAYS" halignment="CENTER" percentWidth="33.34"/>
+    </columnConstraints>
+
+    <rowConstraints>
+        <!-- dials -->
+        <RowConstraints vgrow="ALWAYS" valignment="CENTER"/>
+        <!-- divider -->
+        <RowConstraints minHeight="16" prefHeight="16" maxHeight="16" valignment="CENTER"/>
+        <!-- meter row 0 -->
+        <RowConstraints vgrow="SOMETIMES" valignment="CENTER"/>
+        <!-- meter row 1 -->
+        <RowConstraints vgrow="SOMETIMES" valignment="CENTER"/>
+    </rowConstraints>
+
+    <!-- ── Row 0: dials ──────────────────────────────────────────────────── -->
+
+    <Group GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <DialControl fx:id="rpmDial"
+                     dialValue="2800.0" dialMax="8000.0" dialLabel="RPM">
+            <transforms><Scale x="1.25" y="1.25"/></transforms>
+        </DialControl>
+    </Group>
+
+    <Group GridPane.columnIndex="1" GridPane.rowIndex="0">
+        <DialControl fx:id="speedDial"
+                     dialValue="72.0" dialMax="160.0" dialLabel="SPEED">
+            <transforms><Scale x="1.25" y="1.25"/></transforms>
+        </DialControl>
+    </Group>
+
+    <Group GridPane.columnIndex="2" GridPane.rowIndex="0">
+        <DialControl fx:id="coolantDial"
+                     dialValue="88.0" dialMax="120.0" dialLabel="COOLANT">
+            <transforms><Scale x="1.25" y="1.25"/></transforms>
+        </DialControl>
+    </Group>
+
+    <!-- ── Row 1: section divider ────────────────────────────────────────── -->
+
+    <Label text="── TELEMETRY ──"
+           GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="1"
+           GridPane.halignment="CENTER"
+           style="-fx-text-fill: #004422; -fx-font-family: 'Courier New'; -fx-font-size: 10px;"/>
+
+    <!-- ── Row 2: meters ─────────────────────────────────────────────────── -->
+
+    <MeterControl fx:id="oilTempMeter"
+                  GridPane.columnIndex="0" GridPane.rowIndex="2"
+                  meterValue="102.0" meterMax="150.0" meterLabel="OIL TEMP °C"
+                  warnThreshold="0.75"/>
+
+    <MeterControl fx:id="oilPressMeter"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2"
+                  meterValue="54.0" meterMax="80.0" meterLabel="OIL PRESS PSI"
+                  warnThreshold="0.88"/>
+
+    <MeterControl fx:id="throttleMeter"
+                  GridPane.columnIndex="2" GridPane.rowIndex="2"
+                  meterValue="28.0" meterMax="100.0" meterLabel="THROTTLE %"
+                  warnThreshold="0.9"/>
+
+    <!-- ── Row 3: meters ─────────────────────────────────────────────────── -->
+
+<!--    <MeterControl fx:id="batteryMeter"-->
+<!--                  GridPane.columnIndex="0" GridPane.rowIndex="3"-->
+<!--                  meterValue="14.2" meterMax="16.0" meterLabel="BATTERY V"-->
+<!--                  warnThreshold="0.9"/>-->
+
+<!--    <MeterControl fx:id="iatMeter"-->
+<!--                  GridPane.columnIndex="1" GridPane.rowIndex="3"-->
+<!--                  meterValue="34.0" meterMax="80.0" meterLabel="INTAKE AIR °C"-->
+<!--                  warnThreshold="0.75"/>-->
+
+<!--    <MeterControl fx:id="boostMeter"-->
+<!--                  GridPane.columnIndex="2" GridPane.rowIndex="3"-->
+<!--                  meterValue="6.0" meterMax="30.0" meterLabel="BOOST PSI"-->
+                  warnThreshold="0.8"/>
+
+</GridPane>
